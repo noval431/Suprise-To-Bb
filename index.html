@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise to bb, i love u 🪐</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@200;400;600&family=Caveat:wght@700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        body, html {
+            background-color: #020204;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Ambient Nebula Glow Background */
+        .nebula-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 117, 151, 0.08) 0%, rgba(181, 95, 230, 0.03) 50%, transparent 80%);
+            pointer-events: none;
+            z-index: 1;
+            animation: nebulaOrbit 20s linear infinite alternate;
+        }
+
+        /* --- THE STAGE MANAGER (FULLSCREEN CINEMATIC) --- */
+        .stage-section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            z-index: 10;
+            opacity: 0;
+            transform: scale(1.05) translateZ(0);
+            filter: blur(10px);
+            transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), 
+                        transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), 
+                        filter 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .stage-section.active {
+            display: flex;
+            opacity: 1;
+            transform: scale(1) translateZ(0);
+            filter: blur(0);
+        }
+
+        /* Premium Floating HUD Navigation */
+        .premium-nav-hud {
+            position: fixed;
+            bottom: 40px;
+            z-index: 100;
+            display: none;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 10px 25px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .hud-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            padding: 8px 16px;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+        }
+
+        .hud-btn.active-node {
+            color: #ff7597;
+            text-shadow: 0 0 10px rgba(255, 117, 151, 0.5);
+        }
+
+        /* --- STAGE 1: THE PREMIUM ENVELOPE RITUAL --- */
+        .envelope-wrapper {
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+        .envelope-wrapper:hover {
+            transform: scale(1.03);
+        }
+        .glass-envelope {
+            width: 260px;
+            height: 160px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .neon-heart-seal {
+            font-size: 40px;
+            animation: heartPulse 1.5s infinite alternate;
+            filter: drop-shadow(0 0 15px #ff4e7a);
+        }
+
+        /* --- STAGE 2: CINEMATIC SUBTITLE & AUDIO VISUALIZER --- */
+        .visualizer-ring {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 117, 151, 0.2);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 50px;
+            animation: spinRing 25s linear infinite;
+        }
+        .avatar-center {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #ff7597;
+            box-shadow: 0 0 30px rgba(255, 117, 151, 0.3);
+        }
+        .avatar-center img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .cinematic-text-stream {
+            max-width: 700px;
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            line-height: 1.8;
+            letter-spacing: 1px;
+            min-height: 120px;
+            color: #ece9f5;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            transition: opacity 0.5s ease;
+        }
+
+        /* --- STAGE 3: INTERACTIVE FILMSTRIP CAROUSEL (FOTO PACAR) --- */
+        .stage-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .stage-title h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #fff, #b55fe6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stage-title p {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #6c6783;
+            margin-top: 8px;
+            text-transform: uppercase;
+        }
+        .filmstrip-container {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            width: 100vw;
+            padding: 20px 50px 60px 50px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        .filmstrip-container::-webkit-scrollbar { display: none; }
+        
+        .film-frame {
+            flex: 0 0 280px;
+            height: 380px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 15px 15px 45px 15px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            transition: all 0.5s ease;
+            position: relative;
+        }
+        .film-frame:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: rgba(255, 117, 151, 0.4);
+            box-shadow: 0 35px 60px rgba(255, 117, 151, 0.15);
+        }
+        .film-img-wrapper {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .film-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.85);
+            transition: filter 0.5s;
+        }
+        .film-frame:hover .film-img-wrapper img { filter: brightness(1); }
+        .film-caption {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 20px;
+            color: #e0dced;
+        }
+
+        /* --- STAGE 4: THE INFINITE PROMISE & BURST RITUAL --- */
+        .ritual-box {
+            text-align: center;
+            max-width: 500px;
+        }
+        .ritual-box h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        .ritual-box p {
+            font-size: 14px;
+            color: #a5a1b8;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            transition: opacity 0.5s ease;
+        }
+        .interactive-trigger-orb {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff7597, #b55fe6);
+            box-shadow: 0 0 30px rgba(255, 117, 151, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            cursor: pointer;
+            margin: 0 auto;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        .interactive-trigger-orb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px rgba(255, 117, 151, 0.8);
+        }
+        .orb-pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid #ff7597;
+            animation: orbRingGrow 2s infinite linear;
+        }
+
+        /* Canvas Particle Layer for Halaman 4 Explosion */
+        #burst-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* --- GLOBAL PARTICLES BACKGROUND --- */
+        .star-particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            animation: starFloat var(--dur) linear infinite;
+        }
+
+        /* --- ANIMATION SPECTRUMS --- */
+        @keyframes nebulaOrbit {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, -40px) scale(1.1); }
+        }
+        @keyframes heartPulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 8px #ff4e7a); }
+            100% { transform: scale(1.12); filter: drop-shadow(0 0 25px #ff4e7a); }
+        }
+        @keyframes spinRing {
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes starFloat {
+            0% { transform: translateY(105vh) scale(0) rotate(0deg); opacity: 0; }
+            20% { opacity: var(--op); }
+            80% { opacity: var(--op); }
+            100% { transform: translateY(-10vh) scale(1) rotate(360deg); opacity: 0; }
+        }
+        @keyframes orbRingGrow {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        /* Responsive Handheld Layout */
+        @media (max-width: 768px) {
+            .cinematic-text-stream { font-size: 18px; min-height: 160px; }
+            .film-frame { flex: 0 0 220px; height: 320px; }
+            .premium-nav-hud { bottom: 25px; padding: 8px 15px; }
+            .hud-btn { font-size: 9px; padding: 6px 12px; }
+            .visualizer-ring { width: 180px; height: 180px; }
+            .avatar-center { width: 140px; height: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nebula-glow" style="top: -10%; left: -5%;"></div>
+    <div class="nebula-glow" style="bottom: -10%; right: -5%;"></div>
+
+    <canvas id="burst-canvas"></canvas>
+
+    <div class="premium-nav-hud" id="global-hud">
+        <button class="hud-btn active-node" id="node2" onclick="switchStage(2)">Message</button>
+        <button class="hud-btn" id="node3" onclick="switchStage(3)">Gallery</button>
+        <button class="hud-btn" id="node4" onclick="switchStage(4)">The Promise</button>
+    </div>
+
+    <div class="stage-section active" id="stage1">
+        <div class="envelope-wrapper" onclick="startUniverse()">
+            <div class="glass-envelope">
+                <div class="neon-heart-seal">❤️</div>
+            </div>
+        </div>
+        <p style="font-size: 11px; color: #ff7597; letter-spacing: 3px; font-weight: 600; margin-top: 35px; text-transform: uppercase;">Tap to open eternity</p>
+    </div>
+
+    <div class="stage-section" id="stage2">
+        <div class="visualizer-ring">
+            <div class="avatar-center">
+                <img src="c:\Users\Izt\Downloads\BB1.jpeg" alt="The Universe Owner">
+            </div>
+        </div>
+        <div class="cinematic-text-stream" id="subtitle-terminal"></div>
+    </div>
+
+    <div class="stage-section" id="stage3">
+        <div class="stage-title">
+            <h2>The Aesthetics of You</h2>
+            <p>Slide horizontally to look through time</p>
+        </div>
+
+        <div class="filmstrip-container">
+            <div class="film-frame">
+                <div class="film-img-wrapper">
+                    <img src="c:\Users\Izt\Downloads\BB3.jpeg" alt="Visual 1">
+                </div>
+                <div class="film-caption">Gayamu yang lucu 🌸</div>
+            </div>
+            <div class="film-frame">
+                <div class="film-img-wrapper">
+                    <img src="c:\Users\Izt\Downloads\BB SMILE.jpeg" alt="Visual 2">
+                </div>
+                <div class="film-caption">Senyumanan kamu yang manis ✨</div>
+            </div>
+            <div class="film-frame">
+                <div class="film-img-wrapper">
+                    <img src="c:\Users\Izt\Downloads\BB2.jpeg" alt="Visual 3">
+                </div>
+                <div class="film-caption">Kelakukanmu yang unik 🥰</div>
+            </div>
+            <div class="film-frame">
+                <div class="film-img-wrapper">
+                    <img src="c:\Users\Izt\Downloads\BB4.jpeg" alt="Visual 4">
+                </div>
+                <div class="film-caption">Parasmu abadi di ingatanku 🪐</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stage-section" id="stage4">
+        <div class="ritual-box">
+            <h1>The Infinite Promise</h1>
+            <p id="ritual-desc">Terima kasih telah berjalan sejauh ini bersamaku. Hari ini, esok, dan selamanya, tempat ini akan selalu mengunci namamu sebagai pemilik takhta hati terbaik. Ketuk lingkaran cahaya di bawah ini untuk mengunci janji abadi kita.</p>
+            
+            <div class="interactive-trigger-orb" onclick="executeHeartBurst()">
+                🪐
+                <div class="orb-pulse-ring"></div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="cosmic-bgm" loop>
+        <source src="c:\Users\Izt\Downloads\SAL PRIADI.mp4" type="audio/mp4">
+    </audio>
+
+    <script>
+        // --- JALUR TEKS SUBTITLE SURAT (HALAMAN 2) ---
+        const cinematicScript = [
+            "Selamat ulang tahun untuk pusat dari semesta kecilku... 🪐",
+            "Terima kasih telah lahir menjadi jiwa yang begitu indah, mendengarkan segala keluh kesahku, dan melengkapi setiap detak waktuku.",
+            "Di hari spesialmu ini, aku berharap Semesta senantiasa mendekapmu dengan kebahagiaan, melindungimu dari lelah, dan menjaga binar cantik di matamu.",
+            "I love you more than words can trace. Happy Birthday, Sayang! Selamanya, kamu adalah halaman favoritku. 🤍✨"
+        ];
+
+        let scriptIdx = 0;
+        let charIdx = 0;
+        let activeStage = 1;
+        let isTypingFinished = false;
+        const terminalNode = document.getElementById("subtitle-terminal");
+        const bgm = document.getElementById("cosmic-bgm");
+
+        function startUniverse() {
+            bgm.play().catch(() => console.log("Audio streaming active."));
+            switchStage(2);
+            document.getElementById("global-hud").style.display = "flex";
+            
+            // Luncurkan efek hujan bintang redup secara terus menerus
+            setInterval(spawnAmbientStars, 150);
+            setTimeout(typewriterEngine, 1000);
+        }
+
+        // --- TYPEWRITER SUBTITLE ENGINE (HALAMAN 2) ---
+        function typewriterEngine() {
+            if (scriptIdx < cinematicScript.length) {
+                if (charIdx < cinematicScript[scriptIdx].length) {
+                    terminalNode.innerHTML += cinematicScript[scriptIdx].charAt(charIdx);
+                    charIdx++;
+                    setTimeout(typewriterEngine, 50); // Kecepatan ketik per karakter
+                } else {
+                    // Jeda membaca sebelum masuk baris kalimat berikutnya
+                    setTimeout(() => {
+                        terminalNode.style.opacity = "0";
+                        setTimeout(() => {
+                            terminalNode.innerHTML = "";
+                            terminalNode.style.opacity = "1";
+                            scriptIdx++;
+                            charIdx = 0;
+                            typewriterEngine();
+                        }, 800);
+                    }, 2800); 
+                }
+            } else {
+                isTypingFinished = true;
+                terminalNode.innerHTML = "Gunakan menu navigasi di bawah untuk menjelajahi memori kita... ✨";
+            }
+        }
+
+        // --- MANAJER TRANSISI HALAMAN ---
+        function switchStage(targetStage) {
+            if(targetStage === activeStage) return;
+
+            document.getElementById(`stage${activeStage}`).classList.remove("active");
+            document.getElementById(`node${activeStage}`)?.classList.remove("active-node");
+            
+            activeStage = targetStage;
+            
+            setTimeout(() => {
+                document.getElementById(`stage${targetStage}`).classList.add("active");
+                document.getElementById(`node${targetStage}`)?.classList.add("active-node");
+            }, 400);
+        }
+
+        // --- AMBIENT FLOATING STARS BACKGROUND ---
+        function spawnAmbientStars() {
+            const star = document.createElement("div");
+            star.classList.add("star-particle");
+            
+            const designPalette = ["✨", "❤️", "🪐", "🌸"];
+            star.innerText = designPalette[Math.floor(Math.random() * designPalette.length)];
+            
+            star.style.left = Math.random() * 100 + "vw";
+            star.style.fontSize = (Math.random() * 12 + 10) + "px";
+            star.style.setProperty("--dur", (Math.random() * 4 + 4) + "s");
+            
+            // Opacity sangat dijaga (0.1 - 0.3) agar background tetap estetik dan dark
+            star.style.setProperty("--op", Math.random() * 0.2 + 0.1); 
+            
+            if(Math.random() > 0.6) {
+                star.style.textShadow = "0 0 8px #ff7597";
+            }
+            
+            document.body.appendChild(star);
+            setTimeout(() => star.remove(), 7000);
+        }
+
+        // ================= STAGE 4: ADVANCED CANVAS BURST RITUAL ENGAGEMENT =================
+        const canvas = document.getElementById("burst-canvas");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+
+        class BurstHeartParticle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 16 + 12;
+                this.speedX = Math.random() * 10 - 5;
+                this.speedY = Math.random() * -12 - 5;
+                this.gravity = 0.22;
+                this.color = Math.random() > 0.5 ? "#ff7597" : "#b55fe6";
+                this.opacity = 1;
+                this.fade = Math.random() * 0.015 + 0.01;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.speedY += this.gravity;
+                this.opacity -= this.fade;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.font = `${this.size}px Arial`;
+                ctx.fillStyle = this.color;
+                ctx.fillText("❤️", this.x, this.y);
+                ctx.restore();
+            }
+        }
+
+        function executeHeartBurst() {
+            if(navigator.vibrate) navigator.vibrate([50, 30, 50]); // Sinyal haptic smartphone
+            
+            const descriptionNode = document.getElementById("ritual-desc");
+            descriptionNode.style.opacity = "0";
+            
+            setTimeout(() => {
+                descriptionNode.innerText = "Janji abadi kita telah dikunci rapat oleh Semesta. Terima kasih atas segala ketulusan kasih sayangmu yang tiada tara. Hari ini dan selamanya, ruang ini milikmu sepenuhnya. 🤍🪐";
+                descriptionNode.style.opacity = "1";
+            }, 500);
+            
+            const burstX = window.innerWidth / 2;
+            const burstY = window.innerHeight / 2 + 80;
+
+            // Memuntahkan 70 partikel hati secara bersamaan
+            for (let i = 0; i < 70; i++) {
+                particles.push(new BurstHeartParticle(burstX, burstY));
+            }
+            animateBurst();
+        }
+
+        function animateBurst() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].opacity <= 0) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+            if (particles.length > 0) {
+                requestAnimationFrame(animateBurst);
+            }
+        }
+    </script>
+</body>
+</html>
